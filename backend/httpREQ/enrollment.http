@@ -1,0 +1,62 @@
+@baseUrl = http://localhost:3000
+@token = eeyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjU3Iiwicm9sZSI6Imluc3RydWN0b3IiLCJpYXQiOjE3OTU3MDg2NzQsImV4cCI6MTc5NTcwOTU3NH0.tYlLLQwbUeDFqUYh6ZKit6yGWCsclbSZ7WfDDL69k1U
+# Course và lesson phải published; lesson thuộc đúng course.
+@courseId = 20
+@lessonId = 40
+### Login - Learner
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "instructor@example.com",
+  "password": "I_Love_Teaching"
+}
+### 1. Đăng ký (201 mới; 200 nếu đã có hoặc kích hoạt lại)
+# @name enroll
+POST {{baseUrl}}/enrollment/post
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "course_id": "20"
+}
+
+@learner = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjIzIiwicm9sZSI6ImxlYXJuZXIiLCJpYXQiOjE3OTcwMTEwNDUsImV4cCI6MTc5NzAxMTk0NX0.j3E6z7CjYrvxEcklqkuGeb93VkYEA-tPnDcVAdi2fvE
+####
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ltrongphuc06@gmail.com",
+  "password": "phuc2006"
+}
+
+### 2. Danh sách khóa đang học
+GET {{baseUrl}}/enrollment/get?status=active&limit=20&offset=0
+Authorization: Bearer {{learner}}
+
+### 3. Chi tiết enrollment vừa đăng ký
+GET {{baseUrl}}/enrollment/get/{{enroll.response.body.$.data.id}}
+Authorization: Bearer {{token}}
+
+### 4. Lưu bài học để tiếp tục
+PATCH {{baseUrl}}/enrollment/resume/{{enroll.response.body.$.data.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "lesson_id": "{{lessonId}}"
+}
+
+### 5. Rút khỏi khóa; không xóa tiến độ
+PATCH {{baseUrl}}/enrollment/withdraw/{{enroll.response.body.$.data.id}}
+Authorization: Bearer {{token}}
+
+### 6. Đăng ký lại; giữ ID enrollment và tiến độ cũ
+POST {{baseUrl}}/enrollment/post
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "course_id": "{{courseId}}"
+}

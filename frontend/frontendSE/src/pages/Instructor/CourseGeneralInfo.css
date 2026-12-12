@@ -1,0 +1,950 @@
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.course-general-page {
+  min-height: 100vh;
+
+  background: #ffffff;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  color: #222222;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.course-general-container {
+  width: 1119px;
+
+  min-height: 100vh;
+
+  margin: 0 auto;
+
+  padding: 28px 18px 50px;
+
+  /*
+   * The JSX order is:
+   *
+   * Course Name
+   * Course Cover
+   * Instructor
+   * Description
+   * Duration
+   * Tags
+   * Prerequisites
+   * Prerequisite Skills
+   * Expected Output
+   * Actions
+   *
+   * Grid is used to visually rearrange these elements.
+   */
+  display: grid;
+
+  grid-template-columns: 300px minmax(0, 1fr);
+
+  column-gap: 16px;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.page-header {
+  grid-column: 1 / -1;
+
+  margin-bottom: 8px;
+}
+
+.page-header > div {
+  width: 100%;
+}
+
+.page-header h1 {
+  margin: 0;
+
+  font-size: 28px;
+
+  font-weight: 700;
+
+  color: #222222;
+}
+
+.page-header p {
+  margin: 8px 0 0;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+
+  color: #777777;
+}
+
+
+/* =========================================================
+   COMMON FORM SECTION
+========================================================= */
+
+.form-section {
+  width: 100%;
+
+  margin-bottom: 20px;
+}
+
+.form-section > label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #333333;
+}
+
+
+/* =========================================================
+   TOP SECTION LAYOUT
+========================================================= */
+
+/*
+   Course Name
+   -> right side, top
+*/
+
+.form-section:nth-child(2) {
+  grid-column: 2;
+
+  grid-row: 2;
+
+  margin-bottom: 6px;
+}
+
+
+/*
+   Course Cover
+   -> left side
+   -> spans the height of Course Name + Description
+*/
+
+.form-section:nth-child(3) {
+  grid-column: 1;
+
+  grid-row: 2 / span 2;
+
+  margin-bottom: 0;
+}
+
+
+/*
+   Instructor
+   -> completely removed
+*/
+
+.form-section:nth-child(4) {
+  display: none;
+}
+
+
+/*
+   Course Description
+   -> right side, below Course Name
+*/
+
+.form-section:nth-child(5) {
+  grid-column: 2;
+
+  grid-row: 3;
+
+  margin-bottom: 0;
+}
+
+
+/* =========================================================
+   COURSE NAME
+========================================================= */
+
+.form-section:nth-child(2) input {
+  width: 100%;
+
+  height: 40px;
+
+  border: 1px solid #cccccc;
+
+  border-radius: 5px;
+
+  padding: 0 10px;
+
+  background: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #222222;
+
+  outline: none;
+}
+
+.form-section:nth-child(2) input:focus {
+  border-color: #b5544b;
+}
+
+
+/* =========================================================
+   COURSE COVER
+========================================================= */
+
+.cover-box {
+  width: 100%;
+
+  height: 132px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 2px;
+
+  background: #d9d9d9;
+}
+
+
+/*
+   The image/cover area is intentionally darkened
+   so "Change Cover" can sit clearly in the middle.
+*/
+
+.cover-placeholder {
+  width: 100%;
+
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.38),
+      rgba(0, 0, 0, 0.38)
+    );
+
+  color: #ffffff;
+
+  font-size: 15px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+
+/*
+   Hide the original upload button so the
+   cover behaves like the Figma design.
+*/
+
+.cover-box button {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  border: none;
+
+  background: transparent;
+
+  color: transparent;
+
+  font-size: 0;
+
+  cursor: pointer;
+}
+
+
+/*
+   Put the text above the transparent button.
+*/
+
+.cover-box:hover .cover-placeholder {
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.48),
+      rgba(0, 0, 0, 0.48)
+    );
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.form-section:nth-child(5) textarea {
+  width: 100%;
+
+  height: 62px;
+
+  min-height: 62px;
+
+  resize: none;
+
+  border: 1px solid #cccccc;
+
+  border-radius: 5px;
+
+  padding: 10px;
+
+  background: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  color: #333333;
+
+  outline: none;
+}
+
+.form-section:nth-child(5) textarea:focus {
+  border-color: #b5544b;
+}
+
+
+/* =========================================================
+   DURATION
+========================================================= */
+
+/*
+   Duration comes after the entire top grid.
+*/
+
+.form-section:nth-child(6) {
+  grid-column: 1 / -1;
+
+  grid-row: 4;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 14px;
+
+  margin-bottom: 22px;
+}
+
+.form-section:nth-child(6) > label {
+  margin: 0;
+
+  flex-shrink: 0;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #333333;
+}
+
+.form-section:nth-child(6) input {
+  width: 280px;
+
+  height: 34px;
+
+  border: 1px solid #cccccc;
+
+  border-radius: 6px;
+
+  padding: 0 10px;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  color: #444444;
+
+  outline: none;
+}
+
+.form-section:nth-child(6) input:focus {
+  border-color: #b5544b;
+}
+
+
+/* =========================================================
+   TAGS
+========================================================= */
+
+/*
+   Completely remove Category / Tags.
+*/
+
+.form-section:nth-child(7) {
+  display: none;
+}
+
+
+/* =========================================================
+   PREREQUISITES
+========================================================= */
+
+.form-section:nth-child(8) {
+  grid-column: 1 / -1;
+
+  grid-row: 5;
+
+  margin-bottom: 22px;
+}
+
+.form-section:nth-child(8) textarea {
+  width: 100%;
+
+  height: 135px;
+
+  min-height: 135px;
+
+  resize: none;
+
+  border: 1px solid #cccccc;
+
+  border-radius: 6px;
+
+  padding: 10px;
+
+  background: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  line-height: 1.35;
+
+  color: #444444;
+
+  outline: none;
+}
+
+.form-section:nth-child(8) textarea:focus {
+  border-color: #b5544b;
+}
+
+
+/* =========================================================
+   SECTION DESCRIPTION
+========================================================= */
+
+.section-description {
+  margin: -1px 0 12px;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+
+  color: #777777;
+}
+
+
+/* =========================================================
+   PREREQUISITE SKILLS
+========================================================= */
+
+.form-section:nth-child(9) {
+  grid-column: 1 / -1;
+
+  grid-row: 6;
+
+  width: 100%;
+
+  margin-bottom: 24px;
+}
+
+
+/* =========================================================
+   EXPECTED OUTPUT
+========================================================= */
+
+.form-section:nth-child(10) {
+  grid-column: 1 / -1;
+
+  grid-row: 7;
+
+  width: 100%;
+
+  margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   SKILL LIST
+========================================================= */
+
+.skill-list {
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-bottom: 12px;
+}
+
+
+/* =========================================================
+   SKILL ROW
+========================================================= */
+
+.skill-row {
+  width: 100%;
+
+  min-height: 48px;
+
+  padding: 10px 14px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  border: 1px solid #dddddd;
+
+  border-radius: 6px;
+
+  background: #ffffff;
+}
+
+.skill-row > div:first-child {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.skill-name {
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #333333;
+}
+
+.skill-band {
+  font-size: 13px;
+
+  color: #777777;
+}
+
+
+/* =========================================================
+   DELETE BUTTON
+========================================================= */
+
+.delete-button {
+  flex-shrink: 0;
+
+  border: none;
+
+  padding: 5px 8px;
+
+  background: transparent;
+
+  color: #777777;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  color: #d33;
+
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   SKILL EDITOR
+========================================================= */
+
+.skill-editor {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 10px;
+
+  margin-bottom: 12px;
+}
+
+.skill-editor select {
+  flex: 1;
+
+  height: 38px;
+
+  min-width: 0;
+
+  padding: 0 10px;
+
+  border: 1px solid #cccccc;
+
+  border-radius: 5px;
+
+  background: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  color: #333333;
+
+  outline: none;
+}
+
+.skill-editor select:focus {
+  border-color: #b5544b;
+}
+
+
+/* =========================================================
+   SAVE / CANCEL
+========================================================= */
+
+.save-button,
+.cancel-button {
+  height: 38px;
+
+  padding: 0 18px;
+
+  border-radius: 5px;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  flex-shrink: 0;
+}
+
+.save-button {
+  border: none;
+
+  background: #b5544b;
+
+  color: #ffffff;
+
+  font-weight: 600;
+}
+
+.save-button:hover {
+  background: #9f423e;
+}
+
+.cancel-button {
+  border: 1px solid #cccccc;
+
+  background: #ffffff;
+
+  color: #555555;
+}
+
+.cancel-button:hover {
+  background: #f5f5f5;
+}
+
+
+/* =========================================================
+   ADD SKILL
+========================================================= */
+
+.add-skill-button {
+  border: none;
+
+  padding: 6px 0;
+
+  background: transparent;
+
+  color: #333333;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.add-skill-button:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   BOTTOM ACTIONS
+========================================================= */
+
+.form-actions {
+  grid-column: 1 / -1;
+
+  grid-row: 8;
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 12px;
+
+  margin-top: 0;
+
+  padding-top: 0;
+
+  border-top: none;
+}
+
+
+/* =========================================================
+   MAIN CANCEL BUTTON
+========================================================= */
+
+.cancel-main-button {
+  height: 38px;
+
+  padding: 0 24px;
+
+  border: 1px solid #cccccc;
+
+  border-radius: 19px;
+
+  background: #ffffff;
+
+  color: #555555;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.cancel-main-button:hover {
+  background: #f5f5f5;
+}
+
+
+/* =========================================================
+   DONE BUTTON
+========================================================= */
+
+.done-button {
+  width: 100%;
+
+  height: 34px;
+
+  margin-top: 0;
+
+  border: none;
+
+  border-radius: 17px;
+
+  background: #b5544b;
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s;
+}
+
+.done-button:hover {
+  background: #9f423e;
+}
+
+
+/*
+   Make Done occupy the whole row.
+   Since .form-actions contains Cancel + Done,
+   this makes them stack with Done full width.
+*/
+
+.form-actions {
+  display: grid;
+
+  grid-template-columns: 1fr auto;
+
+  align-items: center;
+}
+
+.form-actions .done-button {
+  grid-column: 1 / -1;
+
+  grid-row: 2;
+}
+
+.form-actions .cancel-main-button {
+  grid-column: 2;
+
+  grid-row: 1;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+  .course-general-container {
+    width: calc(100% - 60px);
+  }
+}
+
+@media (max-width: 700px) {
+  .course-general-container {
+    width: calc(100% - 30px);
+
+    padding: 25px 15px 40px;
+
+    display: flex;
+
+    flex-direction: column;
+  }
+
+  .page-header {
+    margin-bottom: 20px;
+  }
+
+  /*
+     Return the top area to a normal
+     vertical layout on small screens.
+  */
+
+  .form-section:nth-child(2),
+  .form-section:nth-child(3),
+  .form-section:nth-child(5) {
+    width: 100%;
+
+    margin-bottom: 20px;
+  }
+
+  .form-section:nth-child(3) {
+    order: 1;
+  }
+
+  .form-section:nth-child(2) {
+    order: 2;
+  }
+
+  .form-section:nth-child(5) {
+    order: 3;
+  }
+
+  .form-section:nth-child(6) {
+    order: 4;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 8px;
+  }
+
+  .form-section:nth-child(6) input {
+    width: 100%;
+  }
+
+  .form-section:nth-child(8) {
+    order: 5;
+  }
+
+  .form-section:nth-child(9) {
+    order: 6;
+  }
+
+  .form-section:nth-child(10) {
+    order: 7;
+  }
+
+  .form-actions {
+    order: 8;
+
+    display: flex;
+
+    flex-direction: column-reverse;
+
+    width: 100%;
+  }
+
+  .cancel-main-button,
+  .done-button {
+    width: 100%;
+  }
+
+  .skill-row {
+    align-items: flex-start;
+  }
+
+  .skill-row > div:first-child {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 4px;
+  }
+
+  .skill-editor {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .skill-editor select,
+  .save-button,
+  .cancel-button {
+    width: 100%;
+  }
+}

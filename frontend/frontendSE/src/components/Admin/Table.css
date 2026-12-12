@@ -1,0 +1,455 @@
+.table-container {
+  margin-top: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.table-container__header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: #ffffff;
+}
+
+.table-container__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1d1d1f;
+  letter-spacing: -0.01em;
+}
+
+.table-container__count-badge {
+  display: inline-flex;
+  padding: 3px 10px;
+  background: #f2f2f7;
+  font-size: 12px;
+  font-weight: 600;
+  color: #3a3a3a;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.admin-table thead tr {
+  background: #fbfbfd;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.admin-table th {
+  padding: 12px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6e6e73;
+  white-space: nowrap;
+}
+
+.admin-table tbody tr {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  transition: background-color 0.15s ease;
+}
+
+.admin-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.admin-table td {
+  padding: 14px 20px;
+  color: #1d1d1f;
+  vertical-align: middle;
+  line-height: 1.45;
+}
+
+/* Badges for status, roles, skills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: capitalize;
+}
+
+.badge--online,
+.badge--approved,
+.badge--active {
+  background: #e6f7ed;
+  color: #0d8244;
+}
+
+.badge--offline,
+.badge--resolved {
+  background: #f2f2f7;
+  color: #6e6e73;
+}
+
+.badge--pending,
+.badge--reviewing {
+  background: #fff8e6;
+  color: #b25e00;
+}
+
+.badge--rejected,
+.badge--banned,
+.badge--ban {
+  background: #ffebeb;
+  color: #c92a2a;
+}
+
+.badge--admin {
+  background: #fdf2f2;
+  color: #800600;
+  border: 1px solid rgba(128, 6, 0, 0.15);
+}
+
+.badge--instructor {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.badge--learner {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+/* Actions cell buttons (Edit, Ban, Approve) */
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.table-btn--edit {
+  background: #f2f2f7;
+  color: #1d1d1f;
+  border-color: #e5e5ea;
+}
+
+.table-btn--edit:hover {
+  background: #e5e5ea;
+}
+
+.table-btn--ban {
+  background: #ffebeb;
+  color: #c92a2a;
+}
+
+.table-btn--ban:hover {
+  background: #ffd4d4;
+}
+
+.table-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #86868b;
+  font-size: 14px;
+}
+
+.table-list-cell {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.table-row--clickable { cursor: pointer; }
+
+.table-row--clickable:hover { background: #f5f5f7; }
+
+.admin-table-container {
+  min-width: 0;
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid #e5e5ea;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 3%);
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #e5e5ea;
+}
+
+.table-header h2 {
+  min-width: 0;
+  margin: 0;
+  color: #1d1d1f;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.table-controls {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.table-controls select,
+.table-controls input {
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d1d1f;
+  font: inherit;
+  font-size: 13px;
+}
+
+.table-controls select {
+  max-width: 190px;
+}
+
+.table-controls input {
+  width: min(220px, 32vw);
+}
+
+.table-controls select:focus-visible,
+.table-controls input:focus-visible,
+.pagination button:focus-visible,
+.table-btn:focus-visible {
+  outline: 3px solid rgb(0 122 255 / 32%);
+  outline-offset: 2px;
+}
+
+.table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #1d1d1f;
+  font-size: 13px;
+  text-align: left;
+}
+
+.admin-table th {
+  padding: 12px 14px;
+  background: #f8f8fa;
+  color: #6e6e73;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.045em;
+}
+
+.admin-table td {
+  max-width: 360px;
+  padding: 13px 14px;
+  border-top: 1px solid #f0f0f2;
+  color: #3a3a3c;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.admin-table tbody tr:first-child td {
+  border-top-color: #e5e5ea;
+}
+
+.admin-table .clickable-row {
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.admin-table .clickable-row:hover {
+  background: #f8f8fa;
+}
+
+.admin-table .clickable-row:focus-within {
+  background: #f4f8ff;
+}
+
+.admin-table .clickable-row td:last-child {
+  min-width: 130px;
+}
+
+.table-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: #f2f2f7;
+  color: #6e6e73;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.table-badge.badge-success {
+  background: #e8f5eb;
+  color: #267344;
+}
+
+.table-badge.badge-warning {
+  background: #fff3d6;
+  color: #8a5700;
+}
+
+.table-badge.badge-danger {
+  background: #ffebea;
+  color: #bd3b35;
+}
+
+.table-badge.badge-info {
+  background: #eaf2ff;
+  color: #2457a6;
+}
+
+.empty-table {
+  padding: 28px 16px !important;
+  color: #8e8e93 !important;
+  text-align: center;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-top: 1px solid #e5e5ea;
+  color: #6e6e73;
+  font-size: 12px;
+}
+
+.pagination button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d1d1f;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #f5f5f7;
+}
+
+.pagination button:disabled {
+  color: #8e8e93;
+  cursor: default;
+  opacity: 0.55;
+}
+
+@media (max-width: 768px) {
+  .admin-table-container {
+    margin-top: 12px;
+  }
+
+  .table-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .table-controls {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .table-controls select {
+    flex: 0 1 44%;
+    max-width: 44%;
+  }
+
+  .table-controls input {
+    width: auto;
+    flex: 1 1 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .table-header {
+    padding: 14px 12px;
+  }
+
+  .table-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .table-controls select,
+  .table-controls input {
+    width: 100%;
+    max-width: none;
+    flex: 1 1 auto;
+  }
+
+  .admin-table {
+    min-width: 640px;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .table-actions {
+    gap: 6px;
+  }
+
+  .table-btn {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+}
