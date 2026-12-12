@@ -10,40 +10,38 @@ export default function CourseDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-
-useEffect(() => {
-  async function fetchCourse() {
-    if (!id) {
-      setError("Course ID is missing.");
-      setLoading(false);
-      return;
-    }
-
-    try {
-      const response = await fetch(
-        `http://localhost:3000/courses/details/${id}`
-      );
-
-      if (!response.ok) {
-        throw new Error(
-          response.status === 404
-            ? "Course not found."
-            : "Failed to load course."
-        );
+  useEffect(() => {
+    async function fetchCourse() {
+      if (!id) {
+        setError("Course ID is missing.");
+        setLoading(false);
+        return;
       }
 
-      const data = await response.json();
-      setCourse(data.course ?? data);
-    } catch (err) {
-      setError(err.message || "Something went wrong.");
-    } finally {
-      setLoading(false);
+      try {
+        const response = await fetch(
+          `https://ieltstrainer.onrender.com/courses/details/${id}`,
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            response.status === 404
+              ? "Course not found."
+              : "Failed to load course.",
+          );
+        }
+
+        const data = await response.json();
+        setCourse(data.course ?? data);
+      } catch (err) {
+        setError(err.message || "Something went wrong.");
+      } finally {
+        setLoading(false);
+      }
     }
-  }
 
-  fetchCourse();
-}, [id]);
-
+    fetchCourse();
+  }, [id]);
 
   if (loading) {
     return (
@@ -73,8 +71,7 @@ useEffect(() => {
     );
   }
 
-  const thumbnail =
-    course.thumbnail_url || course.thumbnail || "";
+  const thumbnail = course.thumbnail_url || course.thumbnail || "";
 
   const instructorName =
     typeof course.instructor === "string"
@@ -140,10 +137,7 @@ useEffect(() => {
             </p>
           )}
 
-          <Link
-            className="course-detail__catalog-link"
-            to="/"
-          >
+          <Link className="course-detail__catalog-link" to="/">
             Explore more courses
           </Link>
         </div>

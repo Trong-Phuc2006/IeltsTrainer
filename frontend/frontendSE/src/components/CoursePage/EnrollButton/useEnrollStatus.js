@@ -1,7 +1,6 @@
-
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "https://ieltstrainer.onrender.com";
 
 export function useEnrollStatus({ courseId }) {
   const [status, setStatus] = useState("checking");
@@ -21,7 +20,7 @@ export function useEnrollStatus({ courseId }) {
       try {
         const response = await fetch(
           `${API_URL}/enrollment/get?limit=100&offset=0`,
-          { credentials: "include" }
+          { credentials: "include" },
         );
 
         if (response.status === 401) {
@@ -37,15 +36,12 @@ export function useEnrollStatus({ courseId }) {
         const enrollments = result.data ?? [];
 
         const enrollment = enrollments.find(
-          (item) => String(item.course_id) === String(courseId)
+          (item) => String(item.course_id) === String(courseId),
         );
 
         if (cancelled) return;
 
-        if (
-          enrollment &&
-          ["active", "completed"].includes(enrollment.status)
-        ) {
+        if (enrollment && ["active", "completed"].includes(enrollment.status)) {
           setEnrollmentId(enrollment.id);
           setEnrollmentStatus(enrollment.status);
           setStatus("enrolled");
@@ -91,7 +87,7 @@ export function useEnrollStatus({ courseId }) {
       setStatus(
         ["active", "completed"].includes(result.data.status)
           ? "enrolled"
-          : "idle"
+          : "idle",
       );
     } catch (err) {
       setError(err.message || "Enrollment failed.");
@@ -114,7 +110,7 @@ export function useEnrollStatus({ courseId }) {
         {
           method: "PATCH",
           credentials: "include",
-        }
+        },
       );
 
       const result = await response.json();

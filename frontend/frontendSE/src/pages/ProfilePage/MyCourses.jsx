@@ -1,9 +1,8 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./MyCourses.css";
 
-const API_BASE_URL = "http://localhost:3000";
+const API_BASE_URL = "https://ieltstrainer.onrender.com";
 const DEFAULT_THUMBNAIL = "/course-assets/default-cover.jpg";
 
 // Convert database thumbnail path into a usable image URL
@@ -50,14 +49,10 @@ export default function MyCourses() {
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(
-            result.message || "Failed to fetch your courses.",
-          );
+          throw new Error(result.message || "Failed to fetch your courses.");
         }
 
-        setCourses(
-          Array.isArray(result.data) ? result.data : [],
-        );
+        setCourses(Array.isArray(result.data) ? result.data : []);
       } catch (err) {
         console.error("Fetch my courses error:", err);
         setError(err.message || "Something went wrong.");
@@ -107,17 +102,13 @@ export default function MyCourses() {
           <p>Continue learning from where you left off.</p>
         </div>
 
-        <span className="my-courses-count">
-          {courses.length} courses
-        </span>
+        <span className="my-courses-count">{courses.length} courses</span>
       </div>
 
       {courses.length === 0 ? (
         <div className="my-courses-empty">
           <h2>No courses yet</h2>
-          <p>
-            You have not enrolled in any active courses.
-          </p>
+          <p>You have not enrolled in any active courses.</p>
         </div>
       ) : (
         <div className="my-courses-grid">
@@ -127,10 +118,7 @@ export default function MyCourses() {
             if (!course) return null;
 
             return (
-              <div
-                className="my-course-card"
-                key={enrollment.id}
-              >
+              <div className="my-course-card" key={enrollment.id}>
                 {/* Course Thumbnail */}
                 <div className="my-course-thumbnail">
                   <img
@@ -145,25 +133,19 @@ export default function MyCourses() {
 
                 {/* Course Information */}
                 <div className="my-course-content">
-                  <span className="my-course-status">
-                    {enrollment.status}
-                  </span>
+                  <span className="my-course-status">{enrollment.status}</span>
 
                   <h2>{course.title}</h2>
 
                   <p className="my-course-enrolled">
                     Enrolled:{" "}
-                    {new Date(
-                      enrollment.enrolled_at,
-                    ).toLocaleDateString()}
+                    {new Date(enrollment.enrolled_at).toLocaleDateString()}
                   </p>
 
                   <button
                     type="button"
                     className="my-course-button"
-                    onClick={() =>
-                      navigate(`/courses/${course.id}`)
-                    }
+                    onClick={() => navigate(`/courses/${course.id}`)}
                   >
                     Continue Learning
                     <span>→</span>

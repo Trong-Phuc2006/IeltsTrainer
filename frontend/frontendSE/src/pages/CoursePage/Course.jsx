@@ -1,4 +1,3 @@
-
 import { useParams, Link } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import SvgIcon from "../../components/Common/SvgIcon";
@@ -52,14 +51,14 @@ export default function Course() {
         setError("");
 
         const response = await fetch(
-          `http://localhost:3000/courses/details/${courseId}`
+          `https://ieltstrainer.onrender.com/courses/details/${courseId}`,
         );
 
         if (!response.ok) {
           throw new Error(
             response.status === 404
               ? "Course not found."
-              : "Failed to load course."
+              : "Failed to load course.",
           );
         }
 
@@ -85,10 +84,7 @@ export default function Course() {
   useEffect(() => {
     if (!course?.id) return;
 
-    if (
-      enrollment.status !== "enrolled" &&
-      enrollment.status !== "completed"
-    ) {
+    if (enrollment.status !== "enrolled" && enrollment.status !== "completed") {
       setFinalAssessmentPassed(false);
       setAttemptsLoading(false);
       return;
@@ -99,10 +95,10 @@ export default function Course() {
         setAttemptsLoading(true);
 
         const response = await fetch(
-          "http://localhost:3000/assessments/attempts/history",
+          "https://ieltstrainer.onrender.com/assessments/attempts/history",
           {
             credentials: "include",
-          }
+          },
         );
 
         if (!response.ok) {
@@ -110,14 +106,14 @@ export default function Course() {
         }
 
         const data = await response.json();
-        const attempts = Array.isArray(data) ? data : data.data ?? [];
+        const attempts = Array.isArray(data) ? data : (data.data ?? []);
 
         const hasPassedFinal = attempts.some(
           (attempt) =>
             String(attempt.course_id) === String(course.id) &&
             attempt.is_final === true &&
             attempt.status === "graded" &&
-            attempt.is_passed === true
+            attempt.is_passed === true,
         );
 
         setFinalAssessmentPassed(hasPassedFinal);
@@ -139,7 +135,7 @@ export default function Course() {
       setCompletionError("");
 
       const response = await fetch(
-        "http://localhost:3000/courses/completion",
+        "https://ieltstrainer.onrender.com/courses/completion",
         {
           method: "POST",
           headers: {
@@ -149,25 +145,20 @@ export default function Course() {
           body: JSON.stringify({
             courseId: course.id,
           }),
-        }
+        },
       );
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to complete course."
-        );
+        throw new Error(data.message || "Failed to complete course.");
       }
 
       setCompletionResult(data);
-
     } catch (err) {
       console.error("Course completion error:", err);
 
-      setCompletionError(
-        err.message || "Something went wrong."
-      );
+      setCompletionError(err.message || "Something went wrong.");
     } finally {
       setCompletionLoading(false);
     }
@@ -201,7 +192,7 @@ export default function Course() {
       setReportSuccess("");
 
       const response = await fetch(
-        `http://localhost:3000/courses/${course.id}/report`,
+        `https://ieltstrainer.onrender.com/courses/${course.id}/report`,
         {
           method: "POST",
           headers: {
@@ -211,7 +202,7 @@ export default function Course() {
           body: JSON.stringify({
             reason: reportReason.trim(),
           }),
-        }
+        },
       );
 
       const data = await response.json();
@@ -302,8 +293,7 @@ export default function Course() {
                   color="#ff9500"
                   style={{ marginRight: 4 }}
                 />
-                {course.rate || course.rating} (
-                {course.reviews?.length ?? 0})
+                {course.rate || course.rating} ({course.reviews?.length ?? 0})
               </span>
             )}
           </div>
@@ -373,9 +363,7 @@ export default function Course() {
                       : "Complete and Get Recommendations"}
                 </button>
               ) : (
-                <p>
-                  Pass the final assessment to complete this course.
-                </p>
+                <p>Pass the final assessment to complete this course.</p>
               )}
 
               {completionError && (
@@ -416,18 +404,15 @@ export default function Course() {
                           <h3>{item.course_title}</h3>
 
                           <p>
-                            <strong>Skill:</strong>{" "}
-                            {item.skill_code}
+                            <strong>Skill:</strong> {item.skill_code}
                           </p>
 
                           <p>
-                            <strong>Initial band:</strong>{" "}
-                            {item.initial_band}
+                            <strong>Initial band:</strong> {item.initial_band}
                           </p>
 
                           <p>
-                            <strong>Match score:</strong>{" "}
-                            {item.match_score}
+                            <strong>Match score:</strong> {item.match_score}
                           </p>
 
                           <p>{item.reason}</p>
@@ -450,9 +435,7 @@ export default function Course() {
 
       {course.prerequisites && (
         <article className="course-detail__prerequisite-section">
-          <h2 className="course-detail__prerequisite">
-            Prerequisite:
-          </h2>
+          <h2 className="course-detail__prerequisite">Prerequisite:</h2>
           <p>{course.prerequisites}</p>
         </article>
       )}
@@ -530,9 +513,7 @@ export default function Course() {
               </p>
             )}
 
-            {reportSuccess && (
-              <p className="report-success">{reportSuccess}</p>
-            )}
+            {reportSuccess && <p className="report-success">{reportSuccess}</p>}
 
             <div className="report-modal-actions">
               <button

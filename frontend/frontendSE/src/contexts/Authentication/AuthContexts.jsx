@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import AuthContext from "./authContext";
 
@@ -13,11 +12,11 @@ export function AuthProvider({ children }) {
     async function restoreSession() {
       try {
         const response = await fetch(
-          "http://localhost:3000/api/auth/me",
+          "https://ieltstrainer.onrender.com/api/auth/me",
           {
             method: "GET",
             credentials: "include",
-          }
+          },
         );
 
         if (!response.ok) {

@@ -1,12 +1,11 @@
-
-const API_URL = 'http://localhost:3000';
+const API_URL = "https://ieltstrainer.onrender.com";
 
 // Fetch all registered accounts
 export async function getAllAccounts() {
   const response = await fetch(`${API_URL}/accounts`);
 
   if (!response.ok) {
-    throw new Error('Failed to fetch accounts');
+    throw new Error("Failed to fetch accounts");
   }
 
   const result = await response.json();
@@ -16,22 +15,18 @@ export async function getAllAccounts() {
 
 // Fetch all courses
 export async function getAllCourses() {
-   const response = await fetch(
-    `${API_URL}/courses/admin/all`,
-    {
-      credentials: 'include',
-    }
-  );
+  const response = await fetch(`${API_URL}/courses/admin/all`, {
+    credentials: "include",
+  });
 
   if (!response.ok) {
-    throw new Error('Failed to fetch courses');
+    throw new Error("Failed to fetch courses");
   }
 
   const result = await response.json();
 
   return result.courses;
 }
-
 
 // admin hide or unhide course
 export async function updateCourseModerationStatus(courseId, status) {

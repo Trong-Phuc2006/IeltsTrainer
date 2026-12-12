@@ -1,19 +1,18 @@
-const API_URL = "http://localhost:3000/auth";
+const API_URL = "https://ieltstrainer.onrender.com/auth";
 
-export async function sendResetRequest(email)
-{
-    const response = await fetch(`${API_URL}/forgot-password`,{
-        method:"POST",
-        headers:{
-            "Content-type": "application/json"
-        },
-        credentials:"include",
-        body: JSON.stringify({email})
-    });
+export async function sendResetRequest(email) {
+  const response = await fetch(`${API_URL}/forgot-password`, {
+    method: "POST",
+    headers: {
+      "Content-type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify({ email }),
+  });
 
-    const data = await response.json();
+  const data = await response.json();
 
-    if (!response.ok) {
+  if (!response.ok) {
     throw new Error(data.message || data.error || "Request failed");
   }
 

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import "./CourseGeneralInfo.css";
 import { useNavigate } from "react-router-dom";
@@ -43,10 +42,7 @@ function CourseGeneralInfo() {
   // Clean up temporary preview URLs
   useEffect(() => {
     return () => {
-      if (
-        thumbnailPreview &&
-        thumbnailPreview.startsWith("blob:")
-      ) {
+      if (thumbnailPreview && thumbnailPreview.startsWith("blob:")) {
         URL.revokeObjectURL(thumbnailPreview);
       }
     };
@@ -154,10 +150,7 @@ function CourseGeneralInfo() {
       return;
     }
 
-    setPrerequisiteSkills([
-      ...prerequisiteSkills,
-      newPrerequisite,
-    ]);
+    setPrerequisiteSkills([...prerequisiteSkills, newPrerequisite]);
 
     setNewPrerequisite(null);
   };
@@ -167,9 +160,7 @@ function CourseGeneralInfo() {
   };
 
   const handleDeleteSavedPrerequisite = (index) => {
-    setPrerequisiteSkills(
-      prerequisiteSkills.filter((_, i) => i !== index),
-    );
+    setPrerequisiteSkills(prerequisiteSkills.filter((_, i) => i !== index));
   };
 
   // =========================================================
@@ -205,10 +196,7 @@ function CourseGeneralInfo() {
       return;
     }
 
-    setExpectedOutputSkills([
-      ...expectedOutputSkills,
-      newExpectedOutput,
-    ]);
+    setExpectedOutputSkills([...expectedOutputSkills, newExpectedOutput]);
 
     setNewExpectedOutput(null);
   };
@@ -218,9 +206,7 @@ function CourseGeneralInfo() {
   };
 
   const handleDeleteExpectedOutput = (index) => {
-    setExpectedOutputSkills(
-      expectedOutputSkills.filter((_, i) => i !== index),
-    );
+    setExpectedOutputSkills(expectedOutputSkills.filter((_, i) => i !== index));
   };
 
   // =========================================================
@@ -264,7 +250,7 @@ function CourseGeneralInfo() {
       });
 
       const response = await fetch(
-        "http://localhost:3000/courses/post",
+        "https://ieltstrainer.onrender.com/courses/post",
         {
           method: "POST",
           credentials: "include",
@@ -275,9 +261,7 @@ function CourseGeneralInfo() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.message || "Failed to create course.",
-        );
+        throw new Error(result.message || "Failed to create course.");
       }
 
       console.log("Course created:", result);
@@ -288,9 +272,7 @@ function CourseGeneralInfo() {
     } catch (error) {
       console.error("Create course error:", error);
 
-      window.alert(
-        error.message || "Failed to create course.",
-      );
+      window.alert(error.message || "Failed to create course.");
     }
   };
 
@@ -336,8 +318,7 @@ function CourseGeneralInfo() {
               alt="Course cover preview"
               className="cover-preview"
               onError={(e) => {
-                e.currentTarget.src =
-                  "/course-assets/default-cover.jpg";
+                e.currentTarget.src = "/course-assets/default-cover.jpg";
               }}
             />
 
@@ -352,9 +333,7 @@ function CourseGeneralInfo() {
             </label>
 
             {thumbnail && (
-              <p className="selected-thumbnail">
-                Selected: {thumbnail.name}
-              </p>
+              <p className="selected-thumbnail">Selected: {thumbnail.name}</p>
             )}
           </div>
         </div>
@@ -370,13 +349,9 @@ function CourseGeneralInfo() {
             <div className="instructor-avatar">I</div>
 
             <div>
-              <div className="instructor-name">
-                Current Instructor
-              </div>
+              <div className="instructor-name">Current Instructor</div>
 
-              <div className="instructor-role">
-                Instructor
-              </div>
+              <div className="instructor-role">Instructor</div>
             </div>
           </div>
         </div>
@@ -423,10 +398,7 @@ function CourseGeneralInfo() {
               <div className="tag" key={index}>
                 <span>{tag}</span>
 
-                <button
-                  type="button"
-                  onClick={() => handleDeleteTag(index)}
-                >
+                <button type="button" onClick={() => handleDeleteTag(index)}>
                   ×
                 </button>
               </div>
@@ -465,29 +437,22 @@ function CourseGeneralInfo() {
           <label>Prerequisite Skills</label>
 
           <p className="section-description">
-            Skills and minimum IELTS band required before taking
-            this course.
+            Skills and minimum IELTS band required before taking this course.
           </p>
 
           <div className="skill-list">
             {prerequisiteSkills.map((item, index) => (
               <div className="skill-row" key={index}>
                 <div>
-                  <span className="skill-name">
-                    {item.skill}
-                  </span>
+                  <span className="skill-name">{item.skill}</span>
 
-                  <span className="skill-band">
-                    Minimum Band {item.band}
-                  </span>
+                  <span className="skill-band">Minimum Band {item.band}</span>
                 </div>
 
                 <button
                   type="button"
                   className="delete-button"
-                  onClick={() =>
-                    handleDeleteSavedPrerequisite(index)
-                  }
+                  onClick={() => handleDeleteSavedPrerequisite(index)}
                 >
                   Delete
                 </button>
@@ -558,29 +523,23 @@ function CourseGeneralInfo() {
           <label>Expected Output</label>
 
           <p className="section-description">
-            Skills and target IELTS band learners are expected to
-            achieve after completing this course.
+            Skills and target IELTS band learners are expected to achieve after
+            completing this course.
           </p>
 
           <div className="skill-list">
             {expectedOutputSkills.map((item, index) => (
               <div className="skill-row" key={index}>
                 <div>
-                  <span className="skill-name">
-                    {item.skill}
-                  </span>
+                  <span className="skill-name">{item.skill}</span>
 
-                  <span className="skill-band">
-                    Target Band {item.band}
-                  </span>
+                  <span className="skill-band">Target Band {item.band}</span>
                 </div>
 
                 <button
                   type="button"
                   className="delete-button"
-                  onClick={() =>
-                    handleDeleteExpectedOutput(index)
-                  }
+                  onClick={() => handleDeleteExpectedOutput(index)}
                 >
                   Delete
                 </button>
@@ -656,11 +615,7 @@ function CourseGeneralInfo() {
             Cancel
           </button>
 
-          <button
-            type="button"
-            className="done-button"
-            onClick={handleDone}
-          >
+          <button type="button" className="done-button" onClick={handleDone}>
             Done
           </button>
         </div>

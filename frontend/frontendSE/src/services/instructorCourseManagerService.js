@@ -1,5 +1,5 @@
 const API_BASE_URL =
-  import.meta.env?.VITE_API_BASE_URL ?? "http://localhost:3000";
+  import.meta.env?.VITE_API_BASE_URL ?? "https://ieltstrainer.onrender.com";
 
 export function getCourseAssetUrl(url, baseUrl = API_BASE_URL) {
   if (!url) {
@@ -132,9 +132,7 @@ export async function createChapter(
       body: JSON.stringify({
         course_id: Number(courseId),
         title: title.trim(),
-        ...(position !== undefined
-          ? { position: Number(position) }
-          : {}),
+        ...(position !== undefined ? { position: Number(position) } : {}),
       }),
       signal,
     },
@@ -271,11 +269,17 @@ export function getVideoDuration(videoFile) {
       if (Number.isSafeInteger(duration) && duration > 0) {
         finish(resolve, duration);
       } else {
-        finish(reject, new Error("The selected video has an invalid duration."));
+        finish(
+          reject,
+          new Error("The selected video has an invalid duration."),
+        );
       }
     };
     video.onerror = () => {
-      finish(reject, new Error("Could not read the selected video's duration."));
+      finish(
+        reject,
+        new Error("Could not read the selected video's duration."),
+      );
     };
     video.src = objectUrl;
   });

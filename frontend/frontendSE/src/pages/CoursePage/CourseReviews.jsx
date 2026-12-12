@@ -1,9 +1,8 @@
-
 import { useEffect, useState } from "react";
 import ReviewCard from "../../components/CoursePage/ReviewCard";
 import "./CourseReviews.css";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "https://ieltstrainer.onrender.com";
 
 export default function CourseReviews({ courseId, enrollmentStatus }) {
   const [reviews, setReviews] = useState([]);
@@ -33,9 +32,7 @@ export default function CourseReviews({ courseId, enrollmentStatus }) {
       setError("");
 
       try {
-        const response = await fetch(
-          `${API_URL}/courses/${courseId}/reviews`
-        );
+        const response = await fetch(`${API_URL}/courses/${courseId}/reviews`);
 
         const result = await response.json();
 
@@ -78,14 +75,14 @@ export default function CourseReviews({ courseId, enrollmentStatus }) {
           `${API_URL}/courses/${courseId}/reviews/me`,
           {
             credentials: "include",
-          }
+          },
         );
 
         const result = await response.json();
 
         if (!response.ok) {
           throw new Error(
-            result.message || "Could not check your review status."
+            result.message || "Could not check your review status.",
           );
         }
 
@@ -125,21 +122,18 @@ export default function CourseReviews({ courseId, enrollmentStatus }) {
     setSuccess(false);
 
     try {
-      const response = await fetch(
-        `${API_URL}/courses/${courseId}/reviews`,
-        {
-          method: "POST",
-          credentials: "include",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            rating: Number(rating),
-            perceived_difficulty: difficulty,
-            comment,
-          }),
-        }
-      );
+      const response = await fetch(`${API_URL}/courses/${courseId}/reviews`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          rating: Number(rating),
+          perceived_difficulty: difficulty,
+          comment,
+        }),
+      });
 
       const result = await response.json();
 
@@ -161,10 +155,9 @@ export default function CourseReviews({ courseId, enrollmentStatus }) {
         const newTotal = totalReviews + 1;
 
         return Number(
-          (
-            (prev * totalReviews + Number(newReview.rating)) /
-            newTotal
-          ).toFixed(1)
+          ((prev * totalReviews + Number(newReview.rating)) / newTotal).toFixed(
+            1,
+          ),
         );
       });
 
@@ -187,9 +180,7 @@ export default function CourseReviews({ courseId, enrollmentStatus }) {
       </div>
 
       {/* Check whether the learner has already reviewed */}
-      {checkingMyReview && canReview && (
-        <p>Checking your review status...</p>
-      )}
+      {checkingMyReview && canReview && <p>Checking your review status...</p>}
 
       {/* Already reviewed announcement */}
       {myReview && (
@@ -207,10 +198,7 @@ export default function CourseReviews({ courseId, enrollmentStatus }) {
 
       {/* Review form */}
       {canReview && !checkingMyReview && !myReview && !success && (
-        <form
-          className="course-review-form"
-          onSubmit={handleSubmitReview}
-        >
+        <form className="course-review-form" onSubmit={handleSubmitReview}>
           <h4>Share your experience</h4>
 
           <label>
@@ -255,9 +243,7 @@ export default function CourseReviews({ courseId, enrollmentStatus }) {
         </form>
       )}
 
-      {error && (
-        <p className="course-reviews__error">{error}</p>
-      )}
+      {error && <p className="course-reviews__error">{error}</p>}
 
       {/* Public review list */}
       {loading ? (

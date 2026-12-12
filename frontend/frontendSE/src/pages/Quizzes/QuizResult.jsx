@@ -11,14 +11,13 @@ export default function QuizResult() {
   const [error, setError] = useState("");
 
   const location = useLocation();
-  const backTo =
-  location.state?.backTo || "/";
+  const backTo = location.state?.backTo || "/";
 
   useEffect(() => {
     async function fetchResult() {
       try {
         const response = await fetch(
-          `http://localhost:3000/assessments/attempts/${attemptId}/result`,
+          `https://ieltstrainer.onrender.com/assessments/attempts/${attemptId}/result`,
           {
             method: "GET",
             credentials: "include",
@@ -28,16 +27,12 @@ export default function QuizResult() {
         const data = await response.json();
 
         if (!response.ok) {
-          throw new Error(
-            data.message || "Failed to load quiz result.",
-          );
+          throw new Error(data.message || "Failed to load quiz result.");
         }
 
         setResult(data.data);
       } catch (err) {
-        setError(
-          err.message || "Something went wrong.",
-        );
+        setError(err.message || "Something went wrong.");
       } finally {
         setLoading(false);
       }
@@ -57,10 +52,7 @@ export default function QuizResult() {
   if (error) {
     return (
       <div className="quiz-result-page">
-        <button
-          type="button"
-        onClick={() => navigate(`/`)}
-        >
+        <button type="button" onClick={() => navigate(`/`)}>
           ← Back
         </button>
 
@@ -75,14 +67,10 @@ export default function QuizResult() {
 
   const score = Number(result.score);
   const maxPoints = Number(result.max_points);
-  const percentage =
-    maxPoints > 0
-      ? (score / maxPoints) * 100
-      : 0;
+  const percentage = maxPoints > 0 ? (score / maxPoints) * 100 : 0;
 
   return (
     <div className="quiz-result-page">
-
       <button
         type="button"
         className="quiz-result-back-button"
@@ -95,9 +83,7 @@ export default function QuizResult() {
         <h1>{result.title}</h1>
 
         <p className="quiz-result-status">
-          {result.is_passed
-            ? "Passed"
-            : "Not Passed"}
+          {result.is_passed ? "Passed" : "Not Passed"}
         </p>
 
         <div className="quiz-score">
@@ -105,139 +91,76 @@ export default function QuizResult() {
             {score} / {maxPoints}
           </div>
 
-          <div className="quiz-score-percentage">
-            {percentage.toFixed(0)}%
-          </div>
+          <div className="quiz-score-percentage">{percentage.toFixed(0)}%</div>
         </div>
 
-        <p>
-          Passing score:{" "}
-          {Number(result.passing_percent).toFixed(0)}%
-        </p>
+        <p>Passing score: {Number(result.passing_percent).toFixed(0)}%</p>
 
-        <p>
-          Attempt #{result.attempt_number}
-        </p>
+        <p>Attempt #{result.attempt_number}</p>
       </div>
 
       <div className="quiz-result-questions">
-
         <h2>Question Results</h2>
 
-        {result.questions.map(
-          (question, index) => (
-            <div
-              key={question.position}
-              className="quiz-result-question"
-            >
+        {result.questions.map((question, index) => (
+          <div key={question.position} className="quiz-result-question">
+            <div className="quiz-result-question-header">
+              <h3>Question {index + 1}</h3>
 
-              <div className="quiz-result-question-header">
-                <h3>
-                  Question {index + 1}
-                </h3>
-
-                <span
-                  className={
-                    question.is_correct
-                      ? "correct"
-                      : "incorrect"
-                  }
-                >
-                  {question.is_correct
-                    ? "Correct"
-                    : "Incorrect"}
-                </span>
-              </div>
-
-              <p className="quiz-result-prompt">
-                {question.prompt}
-              </p>
-
-              <div className="quiz-result-options">
-
-                {question.options.map(
-                  (option) => {
-
-                    const isSelected =
-                      option.is_selected;
-
-                    const isCorrect =
-                      option.is_correct;
-
-                    let className =
-                      "quiz-result-option";
-
-                    if (isCorrect) {
-                      className +=
-                        " correct-option";
-                    }
-
-                    if (
-                      isSelected &&
-                      !isCorrect
-                    ) {
-                      className +=
-                        " wrong-option";
-                    }
-
-                    if (isSelected) {
-                      className +=
-                        " selected-option";
-                    }
-
-                    return (
-                      <div
-                        key={option.id}
-                        className={className}
-                      >
-                        <span>
-                          {option.text}
-                        </span>
-
-                        <div className="quiz-result-option-label">
-
-                          {isSelected && (
-                            <span>
-                              Your answer
-                            </span>
-                          )}
-
-                          {isCorrect && (
-                            <span>
-                              Correct answer
-                            </span>
-                          )}
-
-                        </div>
-                      </div>
-                    );
-                  },
-                )}
-
-              </div>
-
-              <div className="quiz-question-score">
-                Score:{" "}
-                {Number(
-                  question.awarded_points,
-                ).toFixed(2)}
-                {" / "}
-                {Number(
-                  question.max_points,
-                ).toFixed(2)}
-              </div>
-              {question.explanation && (
-                <p className="quiz-question-explanation">
-                  <strong>Explanation:</strong> {question.explanation}
-                </p>
-              )}
-
+              <span className={question.is_correct ? "correct" : "incorrect"}>
+                {question.is_correct ? "Correct" : "Incorrect"}
+              </span>
             </div>
-          ),
-        )}
 
+            <p className="quiz-result-prompt">{question.prompt}</p>
+
+            <div className="quiz-result-options">
+              {question.options.map((option) => {
+                const isSelected = option.is_selected;
+
+                const isCorrect = option.is_correct;
+
+                let className = "quiz-result-option";
+
+                if (isCorrect) {
+                  className += " correct-option";
+                }
+
+                if (isSelected && !isCorrect) {
+                  className += " wrong-option";
+                }
+
+                if (isSelected) {
+                  className += " selected-option";
+                }
+
+                return (
+                  <div key={option.id} className={className}>
+                    <span>{option.text}</span>
+
+                    <div className="quiz-result-option-label">
+                      {isSelected && <span>Your answer</span>}
+
+                      {isCorrect && <span>Correct answer</span>}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="quiz-question-score">
+              Score: {Number(question.awarded_points).toFixed(2)}
+              {" / "}
+              {Number(question.max_points).toFixed(2)}
+            </div>
+            {question.explanation && (
+              <p className="quiz-question-explanation">
+                <strong>Explanation:</strong> {question.explanation}
+              </p>
+            )}
+          </div>
+        ))}
       </div>
-
     </div>
   );
 }

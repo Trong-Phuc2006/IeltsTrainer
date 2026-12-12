@@ -1,26 +1,30 @@
-const API_BASE_URL = (import.meta.env?.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '')
+const API_BASE_URL = (
+  import.meta.env?.VITE_API_URL || "https://ieltstrainer.onrender.com"
+).replace(/\/$/, "");
 
 async function request(path, token, options = {}) {
   const response = await fetch(`${API_BASE_URL}/assessments${path}`, {
     ...options,
-    credentials: 'include',
+    credentials: "include",
     headers: {
-      ...(token && token !== 'cookie' ? { Authorization: `Bearer ${token}` } : {}),
-      'Content-Type': 'application/json',
+      ...(token && token !== "cookie"
+        ? { Authorization: `Bearer ${token}` }
+        : {}),
+      "Content-Type": "application/json",
       ...options.headers,
     },
-  })
-  const body = await response.json()
+  });
+  const body = await response.json();
 
   if (!response.ok) {
-    throw new Error(body.message || 'The assessment request failed.')
+    throw new Error(body.message || "The assessment request failed.");
   }
 
-  return body.data
+  return body.data;
 }
 
 export function getAuthoringData(token) {
-  return request('/authoring-data', token)
+  return request("/authoring-data", token);
 }
 
 export function createAssessment(assessment) {
@@ -32,35 +36,34 @@ export function createAssessment(assessment) {
   });
 }
 export function getAvailableAssessments(token) {
-  return request('/', token)
+  return request("/", token);
 }
 
 export function startAttempt(token, assessmentId) {
   return request(`/${assessmentId}/attempts`, token, {
-    method: 'POST',
+    method: "POST",
     body: JSON.stringify({}),
-  })
+  });
 }
 
 export function saveAttemptAnswer(token, attemptId, answer) {
   return request(`/attempts/${attemptId}/answers`, token, {
-    method: 'PUT',
+    method: "PUT",
     body: JSON.stringify({ answers: [answer] }),
-  })
+  });
 }
 
 export function submitAttempt(token, attemptId, answers) {
   return request(`/attempts/${attemptId}/submit`, token, {
-    method: 'POST',
+    method: "POST",
     body: JSON.stringify({ answers }),
-  })
+  });
 }
 
 export function getAttemptResult(token, attemptId) {
-  return request(`/attempts/${attemptId}/result`, token)
+  return request(`/attempts/${attemptId}/result`, token);
 }
 
 export function getAttemptHistory(token) {
-  return request('/attempts/history', token)
+  return request("/attempts/history", token);
 }
-

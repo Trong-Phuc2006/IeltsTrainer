@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import LessonCard from "../../components/CoursePage/LessonCard";
 import "./CourseSyllabus.css";
@@ -24,16 +23,14 @@ export default function CourseSyllabus({ courseId }) {
 
         // 1. Fetch chapters belonging to this course
         const chapterResponse = await fetch(
-          `http://localhost:3000/courses/${courseId}/chapters`,
-          { credentials: "include" }
+          `https://ieltstrainer.onrender.com/courses/${courseId}/chapters`,
+          { credentials: "include" },
         );
 
         const chapterResult = await chapterResponse.json();
 
         if (!chapterResponse.ok) {
-          throw new Error(
-            chapterResult.message || "Failed to load chapters."
-          );
+          throw new Error(chapterResult.message || "Failed to load chapters.");
         }
 
         const chapterList = chapterResult.data ?? [];
@@ -42,8 +39,8 @@ export default function CourseSyllabus({ courseId }) {
         const chaptersWithLessons = await Promise.all(
           chapterList.map(async (chapter) => {
             const lessonResponse = await fetch(
-              `http://localhost:3000/courses/chapter/${chapter.id}/published-lessons`,
-              { credentials: "include" }
+              `https://ieltstrainer.onrender.com/courses/chapter/${chapter.id}/published-lessons`,
+              { credentials: "include" },
             );
 
             const lessonResult = await lessonResponse.json();
@@ -51,15 +48,15 @@ export default function CourseSyllabus({ courseId }) {
             if (!lessonResponse.ok) {
               throw new Error(
                 lessonResult.message ||
-                  `Failed to load lessons for chapter ${chapter.id}.`
+                  `Failed to load lessons for chapter ${chapter.id}.`,
               );
             }
 
             return {
               ...chapter,
-              lessons: lessonResult.data ?? []
+              lessons: lessonResult.data ?? [],
             };
-          })
+          }),
         );
 
         if (!cancelled) {
@@ -110,13 +107,8 @@ export default function CourseSyllabus({ courseId }) {
   return (
     <div className="course-syllabus">
       {chapters.map((chapter) => (
-        <section
-          className="course-syllabus__chapter"
-          key={chapter.id}
-        >
-          <h2 className="course-syllabus__chapter-title">
-            {chapter.title}
-          </h2>
+        <section className="course-syllabus__chapter" key={chapter.id}>
+          <h2 className="course-syllabus__chapter-title">{chapter.title}</h2>
 
           {chapter.lessons.length === 0 ? (
             <p>No lessons available in this chapter.</p>

@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  useNavigate,
-  useParams,
-  useLocation,
-} from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 import "./QuizTaking.css";
 
 export default function QuizTaking() {
@@ -11,8 +7,7 @@ export default function QuizTaking() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const backTo =
-    location.state?.backTo || "/";
+  const backTo = location.state?.backTo || "/";
 
   // ============================================================
   // Existing attempt ID
@@ -24,8 +19,7 @@ export default function QuizTaking() {
   //     Start a new attempt
   // ============================================================
 
-  const attemptId =
-    location.state?.attemptId;
+  const attemptId = location.state?.attemptId;
 
   const [attempt, setAttempt] = useState(null);
   const [answers, setAnswers] = useState({});
@@ -47,7 +41,7 @@ export default function QuizTaking() {
 
         if (attemptId) {
           response = await fetch(
-            `http://localhost:3000/assessments/attempts/${attemptId}`,
+            `https://ieltstrainer.onrender.com/assessments/attempts/${attemptId}`,
             {
               method: "GET",
               credentials: "include",
@@ -58,29 +52,23 @@ export default function QuizTaking() {
         // ========================================================
         // START NEW ATTEMPT
         // ========================================================
-
         else {
           response = await fetch(
-            `http://localhost:3000/assessments/${assessmentId}/attempts`,
+            `https://ieltstrainer.onrender.com/assessments/${assessmentId}/attempts`,
             {
               method: "POST",
               credentials: "include",
               headers: {
-                "Content-Type":
-                  "application/json",
+                "Content-Type": "application/json",
               },
             },
           );
         }
 
-        const result =
-          await response.json();
+        const result = await response.json();
 
         if (!response.ok) {
-          throw new Error(
-            result.message ||
-              "Failed to load assessment.",
-          );
+          throw new Error(result.message || "Failed to load assessment.");
         }
 
         // ========================================================
@@ -93,22 +81,16 @@ export default function QuizTaking() {
         // so normalize it here.
         // ========================================================
 
-        const loadedAttempt =
-          result.data;
+        const loadedAttempt = result.data;
 
         const normalizedAttempt = {
           ...loadedAttempt,
-          questions:
-            Array.isArray(
-              loadedAttempt.questions
-            )
-              ? loadedAttempt.questions
-              : [],
+          questions: Array.isArray(loadedAttempt.questions)
+            ? loadedAttempt.questions
+            : [],
         };
 
-        setAttempt(
-          normalizedAttempt
-        );
+        setAttempt(normalizedAttempt);
 
         // ========================================================
         // Restore existing answers
@@ -119,31 +101,19 @@ export default function QuizTaking() {
 
         const restoredAnswers = {};
 
-        for (
-          const question of
-            normalizedAttempt.questions
-        ) {
+        for (const question of normalizedAttempt.questions) {
           if (
-            question.selected_option_id !==
-              null &&
-            question.selected_option_id !==
-              undefined
+            question.selected_option_id !== null &&
+            question.selected_option_id !== undefined
           ) {
-            restoredAnswers[
-              question.attempt_question_id
-            ] =
+            restoredAnswers[question.attempt_question_id] =
               question.selected_option_id;
           }
         }
 
-        setAnswers(
-          restoredAnswers
-        );
+        setAnswers(restoredAnswers);
       } catch (err) {
-        setError(
-          err.message ||
-            "Something went wrong.",
-        );
+        setError(err.message || "Something went wrong.");
       } finally {
         setLoading(false);
       }
@@ -156,17 +126,11 @@ export default function QuizTaking() {
   // Handle Answer
   // ============================================================
 
-  function handleAnswer(
-    attemptQuestionId,
-    optionId,
-  ) {
-    setAnswers(
-      (previous) => ({
-        ...previous,
-        [attemptQuestionId]:
-          optionId,
-      }),
-    );
+  function handleAnswer(attemptQuestionId, optionId) {
+    setAnswers((previous) => ({
+      ...previous,
+      [attemptQuestionId]: optionId,
+    }));
   }
 
   // ============================================================
@@ -181,58 +145,36 @@ export default function QuizTaking() {
     try {
       setError("");
 
-      const questions =
-        Array.isArray(
-          attempt.questions
-        )
-          ? attempt.questions
-          : [];
+      const questions = Array.isArray(attempt.questions)
+        ? attempt.questions
+        : [];
 
-      const submittedAnswers =
-        questions.map(
-          (question) => ({
-            attempt_question_id:
-              question.attempt_question_id,
+      const submittedAnswers = questions.map((question) => ({
+        attempt_question_id: question.attempt_question_id,
 
-            selected_option_id:
-              answers[
-                question.attempt_question_id
-              ]
-                ? String(
-                    answers[
-                      question
-                        .attempt_question_id
-                    ],
-                  )
-                : null,
-          }),
-        );
+        selected_option_id: answers[question.attempt_question_id]
+          ? String(answers[question.attempt_question_id])
+          : null,
+      }));
 
-      const response =
-        await fetch(
-          `http://localhost:3000/assessments/attempts/${attempt.id}/submit`,
-          {
-            method: "POST",
-            credentials: "include",
-            headers: {
-              "Content-Type":
-                "application/json",
-            },
-            body: JSON.stringify({
-              answers:
-                submittedAnswers,
-            }),
+      const response = await fetch(
+        `https://ieltstrainer.onrender.com/assessments/attempts/${attempt.id}/submit`,
+        {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
           },
-        );
+          body: JSON.stringify({
+            answers: submittedAnswers,
+          }),
+        },
+      );
 
-      const result =
-        await response.json();
+      const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.message ||
-            "Failed to submit quiz.",
-        );
+        throw new Error(result.message || "Failed to submit quiz.");
       }
 
       // ========================================================
@@ -240,19 +182,13 @@ export default function QuizTaking() {
       // Go to result page.
       // ========================================================
 
-      navigate(
-        `/assessments/attempts/${attempt.id}/result`,
-        {
-          state: {
-            backTo,
-          },
+      navigate(`/assessments/attempts/${attempt.id}/result`, {
+        state: {
+          backTo,
         },
-      );
+      });
     } catch (err) {
-      setError(
-        err.message ||
-          "Failed to submit quiz.",
-      );
+      setError(err.message || "Failed to submit quiz.");
     }
   }
 
@@ -263,11 +199,7 @@ export default function QuizTaking() {
   if (loading) {
     return (
       <div className="quiz-page-container">
-        <p>
-          {attemptId
-            ? "Loading your quiz..."
-            : "Starting quiz..."}
-        </p>
+        <p>{attemptId ? "Loading your quiz..." : "Starting quiz..."}</p>
       </div>
     );
   }
@@ -279,18 +211,11 @@ export default function QuizTaking() {
   if (error && !attempt) {
     return (
       <div className="quiz-page-container">
-
-        <button
-          type="button"
-          onClick={() =>
-            navigate(backTo)
-          }
-        >
+        <button type="button" onClick={() => navigate(backTo)}>
           ← Back
         </button>
 
         <p>{error}</p>
-
       </div>
     );
   }
@@ -303,16 +228,10 @@ export default function QuizTaking() {
   // Make rendering safe
   // ============================================================
 
-  const questions =
-    Array.isArray(
-      attempt.questions
-    )
-      ? attempt.questions
-      : [];
+  const questions = Array.isArray(attempt.questions) ? attempt.questions : [];
 
   return (
     <div className="quiz-page-container">
-
       {/* ========================================================
           Back
       ======================================================== */}
@@ -320,9 +239,7 @@ export default function QuizTaking() {
       <button
         type="button"
         className="quiz-back-button"
-        onClick={() =>
-          navigate(backTo)
-        }
+        onClick={() => navigate(backTo)}
       >
         ← Back to lesson
       </button>
@@ -332,137 +249,62 @@ export default function QuizTaking() {
       ======================================================== */}
 
       <header className="quiz-header">
-
-        <h1>
-          Quiz
-        </h1>
+        <h1>Quiz</h1>
 
         <div className="quiz-info">
-
           <span>
             Time limit:{" "}
             {attempt.time_limit_seconds
-              ? `${Math.floor(
-                  attempt.time_limit_seconds /
-                    60,
-                )} minutes`
+              ? `${Math.floor(attempt.time_limit_seconds / 60)} minutes`
               : "No limit"}
           </span>
 
-          <span>
-            Passing score:{" "}
-            {attempt.passing_percent}%
-          </span>
+          <span>Passing score: {attempt.passing_percent}%</span>
 
-          <span>
-            Attempt:{" "}
-            {attempt.attempt_number}
-          </span>
-
+          <span>Attempt: {attempt.attempt_number}</span>
         </div>
-
       </header>
 
       {/* ========================================================
           Error message
       ======================================================== */}
 
-      {error && (
-        <div className="quiz-error">
-          {error}
-        </div>
-      )}
+      {error && <div className="quiz-error">{error}</div>}
 
       {/* ========================================================
           Questions
       ======================================================== */}
 
       <div className="quiz-questions">
+        {questions.map((question, index) => (
+          <div key={question.attempt_question_id} className="quiz-question">
+            <h2>Question {index + 1}</h2>
 
-        {questions.map(
-          (
-            question,
-            index,
-          ) => (
+            <p className="quiz-question-prompt">{question.prompt}</p>
 
-            <div
-              key={
-                question.attempt_question_id
-              }
-              className="quiz-question"
-            >
-
-              <h2>
-                Question{" "}
-                {index + 1}
-              </h2>
-
-              <p className="quiz-question-prompt">
-                {
-                  question.prompt
-                }
-              </p>
-
-              <div className="quiz-options">
-
-                {Array.isArray(
-                  question.options
-                ) &&
-                question.options.map(
-                  (
-                    option,
-                  ) => (
-
-                    <label
-                      key={
-                        option.id
+            <div className="quiz-options">
+              {Array.isArray(question.options) &&
+                question.options.map((option) => (
+                  <label key={option.id} className="quiz-option">
+                    <input
+                      type="radio"
+                      name={`question-${question.attempt_question_id}`}
+                      value={option.id}
+                      checked={
+                        String(answers[question.attempt_question_id]) ===
+                        String(option.id)
                       }
-                      className="quiz-option"
-                    >
+                      onChange={() =>
+                        handleAnswer(question.attempt_question_id, option.id)
+                      }
+                    />
 
-                      <input
-                        type="radio"
-                        name={`question-${question.attempt_question_id}`}
-                        value={
-                          option.id
-                        }
-                        checked={
-                          String(
-                            answers[
-                              question
-                                .attempt_question_id
-                            ],
-                          ) ===
-                          String(
-                            option.id,
-                          )
-                        }
-                        onChange={() =>
-                          handleAnswer(
-                            question.attempt_question_id,
-                            option.id,
-                          )
-                        }
-                      />
-
-                      <span>
-                        {
-                          option.text
-                        }
-                      </span>
-
-                    </label>
-
-                  )
-                )}
-
-              </div>
-
+                    <span>{option.text}</span>
+                  </label>
+                ))}
             </div>
-
-          )
-        )}
-
+          </div>
+        ))}
       </div>
 
       {/* ========================================================
@@ -472,13 +314,10 @@ export default function QuizTaking() {
       <button
         type="button"
         className="quiz-submit-button"
-        onClick={
-          handleSubmit
-        }
+        onClick={handleSubmit}
       >
         Submit Quiz
       </button>
-
     </div>
   );
 }

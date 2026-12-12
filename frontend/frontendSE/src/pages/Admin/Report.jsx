@@ -21,7 +21,7 @@ export default function Report() {
       setError("");
 
       const response = await fetch(
-        "http://localhost:3000/courses/reports?limit=20&offset=0",
+        "https://ieltstrainer.onrender.com/courses/reports?limit=20&offset=0",
         {
           method: "GET",
           credentials: "include",
@@ -31,16 +31,12 @@ export default function Report() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to load reports.",
-        );
+        throw new Error(data.message || "Failed to load reports.");
       }
 
       setReports(data.data || []);
     } catch (err) {
-      setError(
-        err.message || "Failed to load reports.",
-      );
+      setError(err.message || "Failed to load reports.");
     } finally {
       setLoading(false);
     }
@@ -54,15 +50,11 @@ export default function Report() {
   const filteredReports = reports.filter((report) => {
     if (statusFilter === "all") return true;
 
-    return (
-      String(report.status || "").toLowerCase() === statusFilter
-    );
+    return String(report.status || "").toLowerCase() === statusFilter;
   });
 
   function openReview(reportId) {
-    const report = reports.find(
-      (item) => String(item.id) === String(reportId),
-    );
+    const report = reports.find((item) => String(item.id) === String(reportId));
 
     if (!report) {
       setError("Report not found.");
@@ -96,7 +88,7 @@ export default function Report() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:3000/courses/reports/${selectedReport.id}/review`,
+        `https://ieltstrainer.onrender.com/courses/reports/${selectedReport.id}/review`,
         {
           method: "PATCH",
           credentials: "include",
@@ -113,9 +105,7 @@ export default function Report() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to review report.",
-        );
+        throw new Error(data.message || "Failed to review report.");
       }
 
       setSelectedReport(null);
@@ -123,9 +113,7 @@ export default function Report() {
 
       await fetchReports();
     } catch (err) {
-      setError(
-        err.message || "Failed to review report.",
-      );
+      setError(err.message || "Failed to review report.");
     } finally {
       setReviewing(false);
     }
@@ -155,11 +143,7 @@ export default function Report() {
 
       {loading && <p>Loading reports...</p>}
 
-      {error && (
-        <p className="report-error">
-          {error}
-        </p>
-      )}
+      {error && <p className="report-error">{error}</p>}
 
       {!loading && (
         <Table
@@ -172,17 +156,11 @@ export default function Report() {
       {selectedReport && (
         <div className="report-review-overlay">
           <div className="report-review-panel">
-
             <div className="report-review-header">
               <div>
-                <h2>
-                  Review Report #{selectedReport.id}
-                </h2>
+                <h2>Review Report #{selectedReport.id}</h2>
 
-                <p>
-                  Review the reported content and record
-                  your decision.
-                </p>
+                <p>Review the reported content and record your decision.</p>
               </div>
 
               <button
@@ -196,12 +174,9 @@ export default function Report() {
             </div>
 
             <div className="report-review-content">
-
               <div className="report-detail">
                 <span>Reporter</span>
-                <strong>
-                  #{selectedReport.reporter_id}
-                </strong>
+                <strong>#{selectedReport.reporter_id}</strong>
               </div>
 
               <div className="report-detail">
@@ -216,26 +191,20 @@ export default function Report() {
               {selectedReport.lesson_id && (
                 <div className="report-detail">
                   <span>Lesson</span>
-                  <strong>
-                    #{selectedReport.lesson_id}
-                  </strong>
+                  <strong>#{selectedReport.lesson_id}</strong>
                 </div>
               )}
 
               <div className="report-detail">
                 <span>Status</span>
-                <strong>
-                  {selectedReport.status}
-                </strong>
+                <strong>{selectedReport.status}</strong>
               </div>
 
               <div className="report-detail">
                 <span>Reported At</span>
                 <strong>
                   {selectedReport.created_at
-                    ? new Date(
-                        selectedReport.created_at,
-                      ).toLocaleString()
+                    ? new Date(selectedReport.created_at).toLocaleString()
                     : "N/A"}
                 </strong>
               </div>
@@ -243,68 +212,46 @@ export default function Report() {
               <div className="report-reason">
                 <span>Reason</span>
 
-                <p>
-                  {selectedReport.reason}
-                </p>
+                <p>{selectedReport.reason}</p>
               </div>
 
               <div className="report-note">
-                <label htmlFor="resolution-note">
-                  Resolution note
-                </label>
+                <label htmlFor="resolution-note">Resolution note</label>
 
                 <textarea
                   id="resolution-note"
                   value={resolutionNote}
-                  onChange={(e) =>
-                    setResolutionNote(e.target.value)
-                  }
+                  onChange={(e) => setResolutionNote(e.target.value)}
                   placeholder="Explain why this report is being resolved or dismissed..."
                   rows={5}
                   maxLength={2000}
                   disabled={reviewing}
                 />
 
-                <small>
-                  {resolutionNote.length}/2000
-                </small>
+                <small>{resolutionNote.length}/2000</small>
               </div>
             </div>
 
             <div className="report-review-actions">
-
-              <button
-                type="button"
-                onClick={closeReview}
-                disabled={reviewing}
-              >
+              <button type="button" onClick={closeReview} disabled={reviewing}>
                 Cancel
               </button>
 
               <button
                 type="button"
-                onClick={() =>
-                  submitReview("dismiss")
-                }
+                onClick={() => submitReview("dismiss")}
                 disabled={reviewing}
               >
-                {reviewing
-                  ? "Processing..."
-                  : "Dismiss Report"}
+                {reviewing ? "Processing..." : "Dismiss Report"}
               </button>
 
               <button
                 type="button"
-                onClick={() =>
-                  submitReview("resolve")
-                }
+                onClick={() => submitReview("resolve")}
                 disabled={reviewing}
               >
-                {reviewing
-                  ? "Processing..."
-                  : "Resolve Report"}
+                {reviewing ? "Processing..." : "Resolve Report"}
               </button>
-
             </div>
           </div>
         </div>
