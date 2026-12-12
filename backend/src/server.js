@@ -5,18 +5,27 @@ const cors = require("cors");
 const path = require("path");
 const cookieParser = require("cookie-parser");
 const fs = require("fs");
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://ielts-trainer-pi.vercel.app",
+  "https://ielts-trainer-3vzi1ows9-phuc06.vercel.app"
+];
 
 
 const app = express();
 
-//COOKIE
-/* app.use(cors({
-  origin: "http://localhost:5173",
-  credentials: true
-})); */
 app.use(cors({
-  origin: process.env.FRONTEND_URL,
-  credentials: true
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      console.error("Blocked by CORS:", origin);
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
 app.use(express.json());
