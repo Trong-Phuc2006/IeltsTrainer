@@ -1,6 +1,16 @@
 const authService = require("../../services/Authentication/authService");
 const { verifyToken } = require("../../services/Authentication/tokenService");
 
+const isProduction = process.env.NODE_ENV === "production";
+
+const cookieOptions = {
+  httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+  maxAge: 15 * 60 * 1000,
+  path: "/"
+};
+
 async function login(req, res) {
   try {
     const { email, password } = req.body;
@@ -28,12 +38,7 @@ async function login(req, res) {
     }
 
     // 3. Store JWT in an HttpOnly cookie
-    res.cookie("token", result.token, {
-      httpOnly: true,
-      secure: false, // Local HTTP development only
-      sameSite: "lax",
-      maxAge: 15 * 60 * 1000 // 15 minutes
-    });
+    res.cookie("token", result.token, cookieOptions);
 
     return res.status(200).json({
       message: "Login successful",
@@ -79,14 +84,17 @@ async function register(req, res) {
 }
 
 async function logout(req, res) {
+  const isProduction = process.env.NODE_ENV === "production";
+
   res.clearCookie("token", {
     httpOnly: true,
-    secure: false, // Match your local HTTP login settings
-    sameSite: "lax",
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    path: "/"
   });
 
   return res.status(200).json({
-    message: "Logout successful",
+    message: "Logout successful"
   });
 }
 

@@ -164,3 +164,15 @@ Content-Type: application/json
   "decision": "accept",
   "review_note": "Good IELTS teaching experience."
 }
+
+
+
+### Register an admin account
+POST https://ieltstrainer.onrender.com/api/auth/adminRegister
+Content-Type: application/json
+
+{
+    "email": "admin@example.com",
+    "password": "AdminTest123!",
+    "full_name": "First Admin"
+}
